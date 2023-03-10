@@ -9,29 +9,37 @@ In order to run SU modules, an X window server will be needed. in our case I use
 ### 4. [Installing Seismic Unix](#install)
 Before installing SU, we need to set some environment variables. Add following commands to your profile like .zshrc or .bashrc.
 
-`export CWPROOT=$HOME`
-
-`export PATH=$PATH:$HOME/bin`
-
+```Shell
+export CWPROOT=$HOME
+```
+```Shell
+export PATH=$PATH:$HOME/bin
+```
 Get SU files from [Seismic-unix.org](https://wiki.seismic-unix.org/doku.php). Here we download the latest version of SU cwp_su_all_44R23.tgz.
 
 Copy the file to $HOME and unzip it by:
 
-`mv /mnt/c/Users/lzhao/Downloads/cwp_su_all_44R26.tgz ~`
-
-`tar xvf cwp_su_all_44R26.tgz`
-
+```Shell
+mv /mnt/c/Users/lzhao/Downloads/cwp_su_all_44R26.tgz ~
+```
+```Shell
+tar xvf cwp_su_all_44R26.tgz
+```
 After extracting the folder of SU a correction need to be made to the config file:
-
-`cd src`
-
-`mv Makefile.config Makefile.config.old`
-
-`cp ./configs/Makefile.config_Linux_x86_64 ./Makefile.config`
-
+```Shell
+cd src
+```
+```Shell 
+mv Makefile.config Makefile.config.old
+```
+```Shell
+cp ./configs/Makefile.config_Linux_x86_64 ./Makefile.config
+```
 Installing some packages necessary for Seismic Unix.
 
-`sudo apt install build-essential`
+```Shell
+sudo apt install build-essential
+```
 
 `sudo apt install gfortran`
 
