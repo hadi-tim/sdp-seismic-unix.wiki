@@ -41,22 +41,27 @@ Installing some packages necessary for Seismic Unix.
 sudo apt install build-essential
 ```
 
-`sudo apt install gfortran`
-
-`sudo apt install libx11-dev`
-
-`sudo apt install libxt-dev`
-
-`sudo apt install freeglut3-dev`
-
-`sudo apt install libxmu-dev libxi-dev`
-
-`sudo apt install libc6`
-
-`sudo apt install libuil4`
-
-`sudo apt install x11proto-print-dev`
-
-`sudo apt install libmotif-dev`
+```Shell
+sudo apt install gfortran
+sudo apt install libx11-dev
+sudo apt install libxt-dev
+sudo apt install freeglut3-dev
+sudo apt install libxmu-dev libxi-dev
+sudo apt install libc6
+sudo apt install libuil4
+sudo apt install x11proto-print-dev
+sudo apt install libmotif-dev
+```
+Finally we will install Seismic Unix:
+```Shell
+make install make xtinstall
+make finstall
+```
+Seismic Unix Should be installed successfully without errors, please ignore the warning messages.
+In order to check run the command below:
+```Shell
+suplane | suximage title="test"
+```
+**CONGRATULATIONS ON YOUR FIRST SEISMIC UNIX DISPLAY!!!**
 
 ### 5. [Seismic Unix data formats](#dataformats)
