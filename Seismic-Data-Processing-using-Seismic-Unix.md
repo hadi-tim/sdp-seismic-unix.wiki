@@ -1,7 +1,54 @@
-# Table of contents
+## Table of contents
 ### 1. [How to install Seismic Unix on Windows](#Install)
-In order to install seismi cunix
+This tutorial will illustrate step by step on how to process seismic data using Seismic Unix. Before starting our Seismic Data Processing journey, some installations need to be made. We will go through all**
 ### 2. [Ubuntu on Windows](#paragraph1)
+The perfect thing to do is to install a Linux partition in your machine (laptop or desktop). In my case I installed Ubuntu [WSL](https://ubuntu.com/wsl) which is a complete Ubuntu terminal environment in on Windows, which is called Windows Subsystem for Linux (WSL)
+
 ### 3. [Installing Xming Server](#subparagraph1)
+In order to run SU modules, an X window server will be needed. in our case I used Xming, which need to be launched after installing Seismic Unix. Here is the [Xming server website for download](http://www.straightrunning.com/XmingNotes/)
 ### 4. [Installing Seismic Unix](#install)
+Before installing SU, we need to set some environment variables. Add following commands to your profile like .zshrc or .bashrc.
+
+`export CWPROOT=$HOME`
+
+`export PATH=$PATH:$HOME/bin`
+
+Get SU files from [Seismic-unix.org](https://wiki.seismic-unix.org/doku.php). Here we download the latest version of SU cwp_su_all_44R23.tgz.
+
+Copy the file to $HOME and unzip it by:
+
+`mv /mnt/c/Users/lzhao/Downloads/cwp_su_all_44R26.tgz ~`
+
+`tar xvf cwp_su_all_44R26.tgz`
+
+After extracting the folder of SU a correction need to be made to the config file:
+
+`cd src`
+
+`mv Makefile.config Makefile.config.old`
+
+`cp ./configs/Makefile.config_Linux_x86_64 ./Makefile.config`
+
+Installing some packages necessary for Seismic Unix.
+
+`sudo apt install build-essential`
+
+`sudo apt install gfortran`
+
+`sudo apt install libx11-dev`
+
+`sudo apt install libxt-dev`
+
+`sudo apt install freeglut3-dev`
+
+`sudo apt install libxmu-dev libxi-dev`
+
+`sudo apt install libc6`
+
+`sudo apt install libuil4`
+
+`sudo apt install x11proto-print-dev`
+
+`sudo apt install libmotif-dev`
+
 ### 5. [Seismic Unix data formats](#dataformats)
